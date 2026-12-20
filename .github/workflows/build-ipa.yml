@@ -46,6 +46,10 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -n 40
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/LocalChat.app Payload/
+          # Ad-hoc signature only to carry the entitlements (more memory); the sideload tool re-signs with the user's Apple ID.
+          codesign -f -s - Payload/LocalChat.app/Frameworks/llama.framework
+          codesign -f -s - --entitlements App/App.entitlements Payload/LocalChat.app
+          codesign -d --entitlements - Payload/LocalChat.app
           zip -qr LocalChat-unsigned.ipa Payload
           shasum -a 256 LocalChat-unsigned.ipa | tee LocalChat-unsigned.ipa.sha256
 
