@@ -48,8 +48,11 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/LocalChat.app Payload/
           # Ad-hoc signature only to carry the entitlements (more memory); the sideload tool re-signs with the user's Apple ID.
           codesign -f -s - Payload/LocalChat.app/Frameworks/llama.framework
-          codesign -f -s - --entitlements App/App.entitlements Payload/LocalChat.app
-          codesign -d --entitlements - Payload/LocalChat.app
+          plutil -convert xml1 -o ent.plist App/App.entitlements
+          plutil -lint ent.plist
+          codesign -f -s - --generate-entitlement-der --entitlements ent.plist Payload/LocalChat.app
+          codesign -d --entitlements :- Payload/LocalChat.app
+          codesign -d --entitlements :- Payload/LocalChat.app 2>/dev/null | grep -q increased-memory-limit
           zip -qr LocalChat-unsigned.ipa Payload
           shasum -a 256 LocalChat-unsigned.ipa | tee LocalChat-unsigned.ipa.sha256
 
