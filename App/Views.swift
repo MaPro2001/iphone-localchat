@@ -439,7 +439,7 @@ struct SettingsView: View {
                     Stepper("Top-K: \(topK)", value: $topK, in: 0...200, step: 5)
                     slider("繰り返しを避ける強さ", value: $repeatPenalty, range: 1...1.5, step: 0.01)
                     Button("おすすめに戻す") {
-                        model.temperature = 0.7; model.topP = 0.8; topK = 20; model.minP = 0; model.repeatPenalty = 1.0
+                        temperature = 0.7; topP = 0.8; topK = 20; minP = 0; repeatPenalty = 1.0
                     }
                 }
             }
