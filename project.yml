@@ -17,10 +17,7 @@ targets:
     sources:
       - path: App
         excludes: ["Info.plist", "App.entitlements"]
-    info:
-      path: App/Info.plist
-    entitlements:
-      path: App/App.entitlements
+    # No info:/entitlements: blocks here: XcodeGen would regenerate (and empty) those files.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: local.chat.LocalChat
