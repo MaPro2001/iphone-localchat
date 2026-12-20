@@ -1,0 +1,9 @@
+*.gguf
+Vendor/
+build/
+tmp/
+xcg/
+*.zip
+*.ipa
+*.xcodeproj/
+Payload/
